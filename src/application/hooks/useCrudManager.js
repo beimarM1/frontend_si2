@@ -8,7 +8,13 @@ import { useState, useCallback, useEffect } from 'react';
 export function useCrudManager(repository, pageSize = 20) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [err
+    
+    
+    
+    
+    
+    or, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [editingId, setEditingId] = useState(null);
@@ -66,27 +72,27 @@ export function useCrudManager(repository, pageSize = 20) {
     setLoading(true);
     setError(null);
     try {
-      console.log('🔄 [useCrudManager.handleUpdate] ============');
-      console.log('🔄 ID a actualizar:', id, '(tipo:', typeof id, ')');
-      console.log('📦 Payload enviado:', JSON.stringify(payload, null, 2));
+      console.log('🔄 [useCrudManager.handleUpdate] ============ - useCrudManager.js:75');
+      console.log('🔄 ID a actualizar: - useCrudManager.js:76', id, '(tipo:', typeof id, ')');
+      console.log('📦 Payload enviado: - useCrudManager.js:77', JSON.stringify(payload, null, 2));
       
       // Llamar al backend
       const updatedItem = await repository.update(id, payload);
-      console.log('✅ [useCrudManager] Respuesta del backend:', updatedItem);
+      console.log('✅ [useCrudManager] Respuesta del backend: - useCrudManager.js:81', updatedItem);
       
       // Recargar la lista completa para asegurar sincronización (desde página 1)
-      console.log('🔄 [useCrudManager] Recargando lista desde página 1');
+      console.log('🔄 [useCrudManager] Recargando lista desde página 1 - useCrudManager.js:84');
       await loadItems(1);
-      console.log('✅ [useCrudManager] Lista recargada');
+      console.log('✅ [useCrudManager] Lista recargada - useCrudManager.js:86');
       
       setEditingId(null);
-      console.log('✅ [useCrudManager] handleUpdate completado');
+      console.log('✅ [useCrudManager] handleUpdate completado - useCrudManager.js:89');
       return true;
     } catch (err) {
-      console.error('❌ [useCrudManager] Error completo:', err);
-      console.error('❌ Status:', err?.response?.status);
-      console.error('❌ Data:', err?.response?.data);
-      console.error('❌ Message:', err?.message);
+      console.error('❌ [useCrudManager] Error completo: - useCrudManager.js:92', err);
+      console.error('❌ Status: - useCrudManager.js:93', err?.response?.status);
+      console.error('❌ Data: - useCrudManager.js:94', err?.response?.data);
+      console.error('❌ Message: - useCrudManager.js:95', err?.message);
       setError(mapCrudError(err, 'Error actualizando registro'));
       return false;
     } finally {

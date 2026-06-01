@@ -1,7 +1,11 @@
 import AppRouter from './presentation/routes/AppRouter';
 
 function App() {
-  return <AppRouter />;
+  retur
+  
+  
+  
+  n <AppRouter />;
 }
 
 export default App;

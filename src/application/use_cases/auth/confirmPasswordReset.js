@@ -3,7 +3,11 @@ import { authRepository } from '../../../infrastructure/repositories/authReposit
 export async function confirmPasswordReset({ uid, token, newPassword }) {
 	const payload = {
 		uid: String(uid || '').trim(),
-		token: String(token || '').trim(),
+		toke
+		
+		
+		
+		n: String(token || '').trim(),
 		new_password: String(newPassword || '').trim(),
 	};
 

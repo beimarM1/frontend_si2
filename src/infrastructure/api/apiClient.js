@@ -7,7 +7,13 @@ const API_BASE = rawApiBase.replace(/\/+$/, "");
 
 const apiClient = axios.create({
   baseURL: API_BASE,
-  timeout: 15000,
+  timeout
+  
+  
+  
+  
+  
+  : 15000,
   headers: { "Content-Type": "application/json" },
 });
 

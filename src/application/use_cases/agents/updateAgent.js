@@ -8,8 +8,12 @@
  */
 
 export async function updateAgent(agentRepository, agentId, formData, originalAgent) {
-  console.log('📋 [updateAgent USE CASE] ID:', agentId, 'Datos recibidos:', formData);
+  console.log('📋 [updateAgent USE CASE] ID: - updateAgent.js:11', agentId, 'Datos recibidos:', formData);
 
+
+
+
+  
   // Transformar datos SOLO con los campos que el backend acepta para PATCH
   // Según AgenteSerializer, se aceptan todos los campos pero algunos son read_only en GET
   const agentData = {
@@ -28,15 +32,15 @@ export async function updateAgent(agentRepository, agentId, formData, originalAg
       : (originalAgent?.is_active ?? true),
   };
 
-  console.log('✅ [updateAgent USE CASE] Datos validados y transformados:', agentData);
+  console.log('✅ [updateAgent USE CASE] Datos validados y transformados: - updateAgent.js:35', agentData);
 
   // Llamar al repositorio
   try {
     const updatedAgent = await agentRepository.update(agentId, agentData);
-    console.log('✅ [updateAgent USE CASE] Agente actualizado exitosamente:', updatedAgent);
+    console.log('✅ [updateAgent USE CASE] Agente actualizado exitosamente: - updateAgent.js:40', updatedAgent);
     return updatedAgent;
   } catch (error) {
-    console.error('❌ [updateAgent USE CASE] Error al actualizar agente:', error.message);
+    console.error('❌ [updateAgent USE CASE] Error al actualizar agente: - updateAgent.js:43', error.message);
     throw error;
   }
 }

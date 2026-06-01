@@ -2,6 +2,9 @@ import { authRepository } from '../../../infrastructure/repositories/authReposit
 
 export async function requestPasswordReset(email) {
 	const normalizedEmail = String(email || '').trim().toLowerCase();
-	return authRepository.requestPasswordReset(normalizedEmail);
+	return authRe
+	
+	
+	pository.requestPasswordReset(normalizedEmail);
 }
 

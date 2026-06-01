@@ -6,8 +6,13 @@
  * - Llamar al repositorio para guardar
  */
 
-export async function createAgent(agentRepository, formData) {
-  console.log('📋 [createAgent USE CASE] Datos recibidos:', formData);
+export asyn
+
+
+
+
+c function createAgent(agentRepository, formData) {
+  console.log('📋 [createAgent USE CASE] Datos recibidos: - createAgent.js:15', formData);
 
   // Validar campos requeridos
   const required = [
@@ -57,15 +62,15 @@ export async function createAgent(agentRepository, formData) {
     is_active: Boolean(formData.is_active),
   };
 
-  console.log('✅ [createAgent USE CASE] Datos validados y transformados:', agentData);
+  console.log('✅ [createAgent USE CASE] Datos validados y transformados: - createAgent.js:65', agentData);
 
   // Llamar al repositorio
   try {
     const createdAgent = await agentRepository.create(agentData);
-    console.log('✅ [createAgent USE CASE] Agente creado exitosamente:', createdAgent);
+    console.log('✅ [createAgent USE CASE] Agente creado exitosamente: - createAgent.js:70', createdAgent);
     return createdAgent;
   } catch (error) {
-    console.error('❌ [createAgent USE CASE] Error al crear agente:', error.message);
+    console.error('❌ [createAgent USE CASE] Error al crear agente: - createAgent.js:73', error.message);
     throw error;
   }
 }

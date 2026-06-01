@@ -1,7 +1,11 @@
 import { createContext, useContext, useMemo, useState } from "react";
 import { authRepository } from "../../infrastructure/repositories/authRepository";
 
-export const AuthContext = createContext(null);
+export cons
+
+
+
+t AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
